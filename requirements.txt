@@ -1,0 +1,4 @@
+streamlit
+plyer
+pandas
+nbformat
