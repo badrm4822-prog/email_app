@@ -22,7 +22,8 @@ def send_notification(message):
         with socket.create_connection((NOTIFICATION_HOST, NOTIFICATION_PORT), timeout=3) as client:
             client.sendall(message.encode("utf-8"))
         return True
-    except Exception:
+    except Exception as error:
+        print("Notification not sent:", error)
         return False
 
 def send_email(sender, password, recipient, subject, body):
@@ -57,7 +58,7 @@ def decode_email_subject(subject):
 def get_latest_email(username, password):
     mail = None
     try:
-        mail = imaplib.IMAP4_SSL(IMAP_SERVER, IMAP_PORT)
+        mail = imaplib.IMAP4_SSL(IMAP_SERVER, IMAP_PORT, timeout=20)
         mail.login(username, password)
 
         status, _ = mail.select("INBOX")
